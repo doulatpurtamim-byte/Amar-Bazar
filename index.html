@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>আমার বাজার</title>
+<meta name="claude:search" content="আমার বাজার হলো পাড়ার মুদি দোকান থেকে অর্ডার করার অ্যাপের ডেমো। ক্রেতা দোকান ও পণ্য খুঁজে ঝুড়ি বা ফর্দ পাঠায় এবং অর্ডারের অবস্থা দেখে; দোকানদার অর্ডার, পণ্য ও স্টক সামলায়।">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--bg:#f6f6f6;--card:#fff;--ink:#222;--mute:#666;--brand:#d60000;--head:#d60000;--hot:#ffd814;--line:#e6e6e6;--on:#fff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141212;--card:#211e1e;--ink:#f4eeee;--mute:#b9adad;--brand:#ff6b6b;--head:#9b0000;--line:#3b3434;--on:#2a0000;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141212;--card:#211e1e;--ink:#f4eeee;--mute:#b9adad;--brand:#ff6b6b;--head:#9b0000;--line:#3b3434;--on:#2a0000;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Hind Siliguri',sans-serif}
+.wrap{max-width:520px;margin:auto;padding-bottom:200px}
+header{background:var(--head);color:#fff;padding:16px;border-radius:0 0 24px 24px}
+h1{margin:0;font-size:1.7rem;color:var(--hot)}
+main{padding:4px 14px}
+h2{font-size:1.15rem;margin:18px 0 8px}
+p{margin:0;color:var(--mute);font-size:.92rem}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+input,select,textarea{width:100%;margin-bottom:8px}
+header input{margin:10px 0 0;border:0}
+button{cursor:pointer}
+.go{background:var(--brand);color:var(--on);border:0;font-weight:600}
+.card{background:var(--card);border-radius:16px;padding:12px;margin-bottom:10px;display:flex;gap:12px;align-items:center}
+.card>div{flex:1}
+.ic{font-size:2rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{background:var(--card);border-radius:16px;padding:12px;text-align:center}
+.item .ic{display:block;font-size:2.8rem}
+.item button{margin-top:6px}
+.off{opacity:.5}
+.bar{position:fixed;left:0;right:0;bottom:env(safe-area-inset-bottom,0);max-width:520px;margin:auto}
+nav{display:flex;background:var(--card);border-top:1px solid var(--line)}
+nav button{flex:1;border:0;border-radius:0;color:var(--mute)}
+nav button[aria-current=page]{color:var(--brand);font-weight:700}
+#cartbar{margin:0 12px 8px;width:calc(100% - 24px);background:var(--hot);color:#221a00;border:0;font-weight:700}
+#msg{color:var(--brand);font-weight:700;padding-top:8px}
+.dv{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dv button{height:104px;border:1px solid var(--line);border-bottom:10px solid var(--hot);border-radius:12px;background:var(--card)!important;color:var(--brand);font-size:1.4rem;font-weight:700;text-align:left;display:flex;align-items:flex-end;padding:14px}
+.ph{font-size:1.6rem;cursor:pointer;min-width:48px;text-align:center}.ph img{width:48px;height:48px;object-fit:cover;border-radius:8px;display:block}.ic img{width:100%;height:90px;object-fit:contain;display:block}
+.out{float:right;font-size:.85rem;padding:3px 10px;background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.dv button span{display:block}.dv small{display:block;font-size:.8rem;font-weight:400;color:var(--mute)}
+nav button{display:flex;flex-direction:column;align-items:center;font-size:.85rem;white-space:nowrap;padding:8px 2px}nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chat{display:flex;flex-direction:column;gap:6px;padding-top:12px}.bub{align-self:flex-start;max-width:80%;background:var(--card);padding:8px 12px;border-radius:16px 16px 16px 4px;overflow-wrap:anywhere}.bub.me{align-self:flex-end;background:var(--brand);color:var(--on);border-radius:16px 16px 4px 16px}.bub small{display:block;text-align:right;font-size:.7rem;opacity:.75}
+.comp{display:flex;gap:8px;padding:8px 10px;background:var(--bg)}.comp input{margin:0;border-radius:24px}.comp button{width:46px;flex:none;border-radius:50%}
+.thread{display:flex;width:100%;gap:10px;align-items:center;text-align:left;margin-bottom:8px}.thread span{flex:1;min-width:0}.thread small{display:block;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.av{width:40px;height:40px;border-radius:50%;background:var(--hot);color:#221a00;display:grid;place-items:center;flex:none}
+.wide{width:100%;margin-top:10px;color:var(--brand);border-color:var(--brand);font-weight:700}.empty{background:var(--card);border:2px dashed var(--line);border-radius:20px;text-align:center;padding:36px 20px;margin-top:16px}.empty div{font-size:3rem}
+header [data-x=back],header [data-x="go:home"]{background:transparent;color:#fff;border-color:rgba(255,255,255,.6);padding:3px 12px;font-size:.9rem;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="wrap"><header id="head"></header><main><p id="msg" role="status"></p><div id="app"></div></main></div>
+<div class="bar"><div id="cb"></div><nav id="nav"></nav></div>
+<script>
+var D={shops:[
+{n:'রহিম স্টোর',a:'ঝিকরগাছা বাজার',p:[['মিনিকেট চাল ১ কেজি',80,'🍚'],['মসুর ডাল ১ কেজি',130,'🫘'],['সয়াবিন তেল ১ লিটার',190,'🛢️'],['ডিম ১ হালি',48,'🥚'],['পেঁয়াজ ১ কেজি',60,'🧅'],['আলু ১ কেজি',30,'🥔']]},
+{n:'মা ভ্যারাইটি স্টোর',a:'নাভারণ বাজার',p:[['আটা ১ কেজি',55,'🌾'],['চিনি ১ কেজি',120,'🍬'],['লবণ ১ কেজি',42,'🧂'],['চা পাতা ২০০ গ্রাম',110,'🍵']]}],orders:[]};
+try{var s=JSON.parse(localStorage.getItem('bazar2'));if(s&&s.shops)D=s}catch(e){}
+var DS=['ঢাকা,গাজীপুর,নারায়ণগঞ্জ,নরসিংদী,মানিকগঞ্জ,মুন্সিগঞ্জ,টাঙ্গাইল,কিশোরগঞ্জ,ফরিদপুর,গোপালগঞ্জ,মাদারীপুর,রাজবাড়ী,শরীয়তপুর','চট্টগ্রাম,কক্সবাজার,কুমিল্লা,ব্রাহ্মণবাড়িয়া,চাঁদপুর,নোয়াখালী,ফেনী,লক্ষ্মীপুর,রাঙামাটি,খাগড়াছড়ি,বান্দরবান','রাজশাহী,বগুড়া,পাবনা,সিরাজগঞ্জ,নওগাঁ,নাটোর,চাঁপাইনবাবগঞ্জ,জয়পুরহাট','খুলনা,যশোর,সাতক্ষীরা,বাগেরহাট,ঝিনাইদহ,মাগুরা,নড়াইল,কুষ্টিয়া,চুয়াডাঙ্গা,মেহেরপুর','বরিশাল,ভোলা,পটুয়াখালী,পিরোজপুর,বরগুনা,ঝালকাঠি','সিলেট,মৌলভীবাজার,হবিগঞ্জ,সুনামগঞ্জ','রংপুর,দিনাজপুর,কুড়িগ্রাম,গাইবান্ধা,লালমনিরহাট,নীলফামারী,পঞ্চগড়,ঠাকুরগাঁও','ময়মনসিংহ,জামালপুর,নেত্রকোনা,শেরপুর'];
+var TH={'ঢাকা':'ধামরাই,দোহার,কেরানীগঞ্জ,নবাবগঞ্জ,সাভার,আদাবর,বাড্ডা,বংশাল,বিমানবন্দর,ক্যান্টনমেন্ট,চকবাজার,দক্ষিণখান,দারুস সালাম,ডেমরা,ধানমন্ডি,গেন্ডারিয়া,গুলশান,হাজারীবাগ,যাত্রাবাড়ী,কদমতলী,কাফরুল,কলাবাগান,কামরাঙ্গীরচর,খিলগাঁও,খিলক্ষেত,কোতোয়ালী,লালবাগ,মিরপুর,মোহাম্মদপুর,মতিঝিল,মুগদা,নিউমার্কেট,পল্লবী,পল্টন,রমনা,রামপুরা,সবুজবাগ,শাহ আলী,শাহবাগ,শেরেবাংলা নগর,শ্যামপুর,সূত্রাপুর,তেজগাঁও,তুরাগ,উত্তরা,উত্তরখান,ভাটারা,ওয়ারী',
+'গাজীপুর':'গাজীপুর সদর,কালিয়াকৈর,কালীগঞ্জ,কাপাসিয়া,শ্রীপুর','নারায়ণগঞ্জ':'নারায়ণগঞ্জ সদর,আড়াইহাজার,বন্দর,রূপগঞ্জ,সোনারগাঁও','নরসিংদী':'নরসিংদী সদর,বেলাবো,মনোহরদী,পলাশ,রায়পুরা,শিবপুর','মানিকগঞ্জ':'মানিকগঞ্জ সদর,দৌলতপুর,ঘিওর,হরিরামপুর,সাটুরিয়া,শিবালয়,সিংগাইর','মুন্সিগঞ্জ':'মুন্সিগঞ্জ সদর,গজারিয়া,লৌহজং,সিরাজদিখান,শ্রীনগর,টঙ্গীবাড়ী','টাঙ্গাইল':'টাঙ্গাইল সদর,বাসাইল,ভূঞাপুর,দেলদুয়ার,ধনবাড়ী,ঘাটাইল,গোপালপুর,কালিহাতী,মধুপুর,মির্জাপুর,নাগরপুর,সখিপুর','কিশোরগঞ্জ':'কিশোরগঞ্জ সদর,অষ্টগ্রাম,বাজিতপুর,ভৈরব,হোসেনপুর,ইটনা,করিমগঞ্জ,কটিয়াদী,কুলিয়ারচর,মিঠামইন,নিকলী,পাকুন্দিয়া,তাড়াইল','ফরিদপুর':'ফরিদপুর সদর,আলফাডাঙ্গা,ভাঙ্গা,বোয়ালমারী,চরভদ্রাসন,মধুখালী,নগরকান্দা,সদরপুর,সালথা','গোপালগঞ্জ':'গোপালগঞ্জ সদর,কাশিয়ানী,কোটালীপাড়া,মুকসুদপুর,টুঙ্গিপাড়া','মাদারীপুর':'মাদারীপুর সদর,কালকিনি,রাজৈর,শিবচর,ডাসার','রাজবাড়ী':'রাজবাড়ী সদর,বালিয়াকান্দি,গোয়ালন্দ,কালুখালী,পাংশা','শরীয়তপুর':'শরীয়তপুর সদর,ভেদরগঞ্জ,ডামুড্যা,গোসাইরহাট,জাজিরা,নড়িয়া',
+'চট্টগ্রাম':'আনোয়ারা,বাঁশখালী,বোয়ালখালী,চন্দনাইশ,ফটিকছড়ি,হাটহাজারী,কর্ণফুলী,লোহাগাড়া,মীরসরাই,পটিয়া,রাঙ্গুনিয়া,রাউজান,সন্দ্বীপ,সাতকানিয়া,সীতাকুণ্ড','কক্সবাজার':'কক্সবাজার সদর,চকরিয়া,কুতুবদিয়া,মহেশখালী,পেকুয়া,রামু,টেকনাফ,উখিয়া,ঈদগাঁও','কুমিল্লা':'আদর্শ সদর,সদর দক্ষিণ,বরুড়া,ব্রাহ্মণপাড়া,বুড়িচং,চান্দিনা,চৌদ্দগ্রাম,দাউদকান্দি,দেবিদ্বার,হোমনা,লাকসাম,লালমাই,মনোহরগঞ্জ,মেঘনা,মুরাদনগর,নাঙ্গলকোট,তিতাস','ব্রাহ্মণবাড়িয়া':'ব্রাহ্মণবাড়িয়া সদর,আখাউড়া,আশুগঞ্জ,বাঞ্ছারামপুর,বিজয়নগর,কসবা,নবীনগর,নাসিরনগর,সরাইল','চাঁদপুর':'চাঁদপুর সদর,ফরিদগঞ্জ,হাইমচর,হাজীগঞ্জ,কচুয়া,মতলব উত্তর,মতলব দক্ষিণ,শাহরাস্তি','নোয়াখালী':'নোয়াখালী সদর,বেগমগঞ্জ,চাটখিল,কোম্পানীগঞ্জ,হাতিয়া,কবিরহাট,সেনবাগ,সোনাইমুড়ী,সুবর্ণচর','ফেনী':'ফেনী সদর,ছাগলনাইয়া,দাগনভূঞা,ফুলগাজী,পরশুরাম,সোনাগাজী','লক্ষ্মীপুর':'লক্ষ্মীপুর সদর,কমলনগর,রায়পুর,রামগঞ্জ,রামগতি','রাঙামাটি':'রাঙামাটি সদর,বাঘাইছড়ি,বরকল,বিলাইছড়ি,কাপ্তাই,জুরাছড়ি,কাউখালী,লংগদু,নানিয়ারচর,রাজস্থলী','খাগড়াছড়ি':'খাগড়াছড়ি সদর,দীঘিনালা,গুইমারা,লক্ষ্মীছড়ি,মহালছড়ি,মানিকছড়ি,মাটিরাঙ্গা,পানছড়ি,রামগড়','বান্দরবান':'বান্দরবান সদর,আলীকদম,লামা,নাইক্ষ্যংছড়ি,রোয়াংছড়ি,রুমা,থানচি',
+'রাজশাহী':'বাঘা,বাগমারা,চারঘাট,দুর্গাপুর,গোদাগাড়ী,মোহনপুর,পবা,পুঠিয়া,তানোর','বগুড়া':'বগুড়া সদর,আদমদীঘি,ধুনট,দুপচাঁচিয়া,গাবতলী,কাহালু,নন্দীগ্রাম,সারিয়াকান্দি,শাজাহানপুর,শেরপুর,শিবগঞ্জ,সোনাতলা','পাবনা':'পাবনা সদর,আটঘরিয়া,বেড়া,ভাঙ্গুড়া,চাটমোহর,ফরিদপুর,ঈশ্বরদী,সাঁথিয়া,সুজানগর','সিরাজগঞ্জ':'সিরাজগঞ্জ সদর,বেলকুচি,চৌহালি,কামারখন্দ,কাজীপুর,রায়গঞ্জ,শাহজাদপুর,তাড়াশ,উল্লাপাড়া','নওগাঁ':'নওগাঁ সদর,আত্রাই,বদলগাছী,ধামইরহাট,মান্দা,মহাদেবপুর,নিয়ামতপুর,পত্নীতলা,পোরশা,রাণীনগর,সাপাহার','নাটোর':'নাটোর সদর,বাগাতিপাড়া,বড়াইগ্রাম,গুরুদাসপুর,লালপুর,সিংড়া,নলডাঙ্গা','চাঁপাইনবাবগঞ্জ':'চাঁপাইনবাবগঞ্জ সদর,ভোলাহাট,গোমস্তাপুর,নাচোল,শিবগঞ্জ','জয়পুরহাট':'জয়পুরহাট সদর,আক্কেলপুর,কালাই,ক্ষেতলাল,পাঁচবিবি',
+'খুলনা':'বটিয়াঘাটা,দাকোপ,ডুমুরিয়া,দিঘলিয়া,কয়রা,পাইকগাছা,ফুলতলা,রূপসা,তেরখাদা','যশোর':'যশোর সদর,অভয়নগর,বাঘারপাড়া,চৌগাছা,ঝিকরগাছা,কেশবপুর,মণিরামপুর,শার্শা','সাতক্ষীরা':'সাতক্ষীরা সদর,আশাশুনি,দেবহাটা,কলারোয়া,কালিগঞ্জ,শ্যামনগর,তালা','বাগেরহাট':'বাগেরহাট সদর,চিতলমারী,ফকিরহাট,কচুয়া,মোল্লাহাট,মোংলা,মোরেলগঞ্জ,রামপাল,শরণখোলা','ঝিনাইদহ':'ঝিনাইদহ সদর,হরিণাকুণ্ডু,কালীগঞ্জ,কোটচাঁদপুর,মহেশপুর,শৈলকুপা','মাগুরা':'মাগুরা সদর,মহম্মদপুর,শালিখা,শ্রীপুর','নড়াইল':'নড়াইল সদর,কালিয়া,লোহাগড়া','কুষ্টিয়া':'কুষ্টিয়া সদর,ভেড়ামারা,দৌলতপুর,খোকসা,কুমারখালী,মিরপুর','চুয়াডাঙ্গা':'চুয়াডাঙ্গা সদর,আলমডাঙ্গা,দামুড়হুদা,জীবননগর','মেহেরপুর':'মেহেরপুর সদর,গাংনী,মুজিবনগর',
+'বরিশাল':'বরিশাল সদর,আগৈলঝাড়া,বাবুগঞ্জ,বাকেরগঞ্জ,বানারীপাড়া,গৌরনদী,হিজলা,মেহেন্দিগঞ্জ,মুলাদী,উজিরপুর','ভোলা':'ভোলা সদর,বোরহানউদ্দিন,চরফ্যাশন,দৌলতখান,লালমোহন,মনপুরা,তজুমদ্দিন','পটুয়াখালী':'পটুয়াখালী সদর,বাউফল,দশমিনা,দুমকি,গলাচিপা,কলাপাড়া,মির্জাগঞ্জ,রাঙ্গাবালী','পিরোজপুর':'পিরোজপুর সদর,ভাণ্ডারিয়া,কাউখালী,মঠবাড়িয়া,নাজিরপুর,নেছারাবাদ,ইন্দুরকানী','বরগুনা':'বরগুনা সদর,আমতলী,বামনা,বেতাগী,পাথরঘাটা,তালতলী','ঝালকাঠি':'ঝালকাঠি সদর,কাঁঠালিয়া,নলছিটি,রাজাপুর',
+'সিলেট':'সিলেট সদর,বালাগঞ্জ,বিয়ানীবাজার,বিশ্বনাথ,কোম্পানীগঞ্জ,দক্ষিণ সুরমা,ফেঞ্চুগঞ্জ,গোলাপগঞ্জ,গোয়াইনঘাট,জৈন্তাপুর,কানাইঘাট,ওসমানীনগর,জকিগঞ্জ','মৌলভীবাজার':'মৌলভীবাজার সদর,বড়লেখা,জুড়ী,কমলগঞ্জ,কুলাউড়া,রাজনগর,শ্রীমঙ্গল','হবিগঞ্জ':'হবিগঞ্জ সদর,আজমিরীগঞ্জ,বাহুবল,বানিয়াচং,চুনারুঘাট,লাখাই,মাধবপুর,নবীগঞ্জ,শায়েস্তাগঞ্জ','সুনামগঞ্জ':'সুনামগঞ্জ সদর,বিশ্বম্ভরপুর,ছাতক,দিরাই,ধর্মপাশা,দোয়ারাবাজার,জগন্নাথপুর,জামালগঞ্জ,শাল্লা,তাহিরপুর,শান্তিগঞ্জ,মধ্যনগর',
+'রংপুর':'রংপুর সদর,বদরগঞ্জ,গঙ্গাচড়া,কাউনিয়া,মিঠাপুকুর,পীরগাছা,পীরগঞ্জ,তারাগঞ্জ','দিনাজপুর':'দিনাজপুর সদর,বিরামপুর,বীরগঞ্জ,বিরল,বোচাগঞ্জ,চিরিরবন্দর,ফুলবাড়ী,ঘোড়াঘাট,হাকিমপুর,কাহারোল,খানসামা,নবাবগঞ্জ,পার্বতীপুর','কুড়িগ্রাম':'কুড়িগ্রাম সদর,ভূরুঙ্গামারী,চর রাজিবপুর,চিলমারী,ফুলবাড়ী,নাগেশ্বরী,রাজারহাট,রৌমারী,উলিপুর','গাইবান্ধা':'গাইবান্ধা সদর,ফুলছড়ি,গোবিন্দগঞ্জ,পলাশবাড়ী,সাদুল্লাপুর,সাঘাটা,সুন্দরগঞ্জ','লালমনিরহাট':'লালমনিরহাট সদর,আদিতমারী,হাতীবান্ধা,কালীগঞ্জ,পাটগ্রাম','নীলফামারী':'নীলফামারী সদর,ডিমলা,ডোমার,জলঢাকা,কিশোরগঞ্জ,সৈয়দপুর','পঞ্চগড়':'পঞ্চগড় সদর,আটোয়ারী,বোদা,দেবীগঞ্জ,তেঁতুলিয়া','ঠাকুরগাঁও':'ঠাকুরগাঁও সদর,বালিয়াডাঙ্গী,হরিপুর,পীরগঞ্জ,রাণীশংকৈল',
+'ময়মনসিংহ':'ময়মনসিংহ সদর,ভালুকা,ধোবাউড়া,ফুলবাড়িয়া,গফরগাঁও,গৌরীপুর,হালুয়াঘাট,ঈশ্বরগঞ্জ,মুক্তাগাছা,নান্দাইল,ফুলপুর,তারাকান্দা,ত্রিশাল','জামালপুর':'জামালপুর সদর,বকশীগঞ্জ,দেওয়ানগঞ্জ,ইসলামপুর,মাদারগঞ্জ,মেলান্দহ,সরিষাবাড়ী','নেত্রকোনা':'নেত্রকোনা সদর,আটপাড়া,বারহাট্টা,দুর্গাপুর,কলমাকান্দা,কেন্দুয়া,খালিয়াজুরী,মদন,মোহনগঞ্জ,পূর্বধলা','শেরপুর':'শেরপুর সদর,ঝিনাইগাতী,নকলা,নালিতাবাড়ী,শ্রীবরদী'};
+var UN='ঝিকরগাছা পৌরসভা,গঙ্গানন্দপুর ইউনিয়ন,মাগুরা ইউনিয়ন,শিমুলিয়া ইউনিয়ন,গদখালী ইউনিয়ন,পানিসারা ইউনিয়ন,ঝিকরগাছা ইউনিয়ন,নাভারণ ইউনিয়ন,নির্বাসখোলা ইউনিয়ন,হাজিরবাগ ইউনিয়ন,শংকরপুর ইউনিয়ন,বাঁকড়া ইউনিয়ন'.split(',');
+function opts(){var n=path.length;return n==1?DS[DV.indexOf(path[0])].split(','):n==2?(TH[path[1]]?TH[path[1]].split(','):[]):n==3?(path[1]=='ঢাকা'&&CW[path[2]]?CW[path[2]].split(' ').map(function(x){return 'ওয়ার্ড '+(+x).toLocaleString('bn-BD')}):path[2]=='ঝিকরগাছা'?UN:WD):n==4?WD:[]}
+var WD='১২৩৪৫৬৭৮৯'.split('').map(function(x){return 'ওয়ার্ড '+x});
+function end(){return path.length>3&&path[path.length-1].indexOf('ওয়ার্ড')==0}
+function loc(s){if(s.l&&s.l.includes('ওয়ার্ড'))return s.l;return (s.l||'খুলনা/যশোর/ঝিকরগাছা/'+(s.a.includes('নাভারণ')?'নাভারণ ইউনিয়ন':'ঝিকরগাছা পৌরসভা'))+'/ওয়ার্ড ১'}
+var DV=['ঢাকা','চট্টগ্রাম','রাজশাহী','খুলনা','বরিশাল','সিলেট','রংপুর','ময়মনসিংহ'],CL=['#4b2bbf','#00796b','#b83b00','#1b6e2a','#0b62a8','#a11d5b','#8a4b00','#37474f'],path=[],view='home',shop=null,cart={},q='',F={},me=0,ST=['নতুন','গৃহীত','রওনা হয়েছে','পৌঁছে গেছে','বাতিল'];
+function $(i){return document.getElementById(i)}
+function save(){try{localStorage.setItem('bazar2',JSON.stringify(D))}catch(e){}}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+function bn(n){return n.toLocaleString('bn-BD')}
+function btn(a,t,c){return '<button data-x="'+a+'" class="'+(c||'')+'">'+t+'</button>'}
+function field(id,ph,type){return '<input id="'+id+'" type="'+(type||'text')+'" placeholder="'+ph+'" aria-label="'+ph+'" value="'+esc(F[id]||'')+'">'}
+function sum(){return Object.keys(cart).reduce(function(t,i){return t+D.shops[shop].p[i][1]*cart[i]},0)}
+function rating(i){var r=D.orders.filter(function(o){return o.s==i&&o.r});return {c:r.length,sum:r.reduce(function(t,o){return t+o.r},0)}}
+function score(i){var r=rating(i);return (r.sum+9)/(r.c+3)}
+function stars(i){var r=rating(i);return r.c?'⭐ '+(r.sum/r.c).toLocaleString('bn-BD',{maximumFractionDigits:1})+' ('+bn(r.c)+' জন)':'এখনো রেটিং নেই'}
+function shops(){var n=0;return D.shops.map(function(s,i){return i}).sort(function(a,b){return score(b)-score(a)}).map(function(i){var s=D.shops[i],hit=find(s.n+' '+s.a+' '+s.p.map(function(x){return x[0]}).join(' '),q);return hit&&loc(s)==path.join('/')?'<div class="card"><span class="ic">🏪</span><div><b>'+bn(++n)+'. '+esc(s.n)+'</b><p>'+stars(i)+'</p><p>'+esc(s.a)+' · পণ্য '+bn(s.p.length)+'টি</p></div>'+btn('open:'+i,'ঢুকুন','go')+'</div>':''}).join('')||'<p>এই এলাকায় কোনো দোকান পাওয়া যায়নি।</p>'}
+function orders(owner){var h=D.orders.map(function(o,i){if(owner&&o.s!=me)return '';if(owner?o.ho:o.hc)return '';var act='';
+if(owner&&o.st<3&&!(o.dm&&o.st>0))act=btn('next:'+i,['অর্ডার নিন','রওনা করুন','পৌঁছে গেছে'][o.st],'go')+' ';
+var left=o.ct==null?true:Date.now()<o.at+o.ct*60000;
+if(o.st==0&&(owner||left))act+=btn('cancel:'+i,'বাতিল');
+if(!owner&&o.st==0&&o.ct!=null)act+='<p>'+(o.ct&&left?'অর্ডারের '+bn(o.ct)+' মিনিটের মধ্যে বাতিল করা যাবে':'বাতিল করা যাবে না')+'</p>';
+if(!owner&&o.st>=2&&o.st<4&&!o.got)act+=' '+btn('got:'+i,'পণ্য পেয়েছি','go');
+if(o.got)act+='<p><b>✓ ক্রেতা পণ্য পেয়েছেন</b></p>';
+if(o.r)act+='<p>'+'⭐'.repeat(o.r)+' '+esc(o.fb||'')+'</p>';
+else if(o.got&&!owner)act+='<select id="r'+i+'" aria-label="রেটিং"><option value="">দোকানকে রেটিং দিন</option>'+[5,4,3,2,1].map(function(n){return '<option value="'+n+'"'+(F['r'+i]==n?' selected':'')+'>'+'⭐'.repeat(n)+'</option>'}).join('')+'</select>'+field('fb'+i,'মতামত লিখুন')+btn('rate:'+i,'মতামত পাঠান','go');
+if(o.st>=3)act+='<p>'+btn('del:'+i,dc===i+view?'হ্যাঁ, মুছে ফেলুন':'মুছুন')+'</p>';
+return '<div class="card"><div><b>'+esc(D.shops[o.s].n)+' — '+ST[o.st]+'</b><p>'+esc(o.items)+'<br>'+esc(o.who)+', '+esc(o.tel)+'<br>পণ্যের দাম '+bn(o.sum)+' টাকা, ক্যাশ অন ডেলিভারি'+(o.fee?'<br>ডেলিভারি চার্জ '+bn(o.fee)+' টাকা':'')+(o.dm?'<br>ডেলিভারি ম্যান: '+esc(uname(o.dm))+', '+esc(o.dm):'')+(o.dl?'<br><b>ডেলিভারির চাহিদা: '+o.dl+'</b> (অর্ডার '+new Date(o.at).toLocaleTimeString('bn-BD',{hour:'numeric',minute:'2-digit'})+')':'')+'</p>'+act+'</div></div>'}).join('');return h||'<p>এখনো কোনো অর্ডার নেই।</p>'}
+var MP='মিনিকেট চাল ১ কেজি,নাজিরশাইল চাল ১ কেজি,মোটা চাল ১ কেজি,পোলাও চাল ১ কেজি,আটা ১ কেজি,ময়দা ১ কেজি,সুজি ৫০০ গ্রাম,মসুর ডাল ১ কেজি,মুগ ডাল ১ কেজি,ছোলার ডাল ১ কেজি,ছোলা ১ কেজি,সয়াবিন তেল ১ লিটার,সরিষার তেল ৫০০ মিলি,পাম তেল ১ লিটার,ঘি ২০০ গ্রাম,চিনি ১ কেজি,গুড় ১ কেজি,লবণ ১ কেজি,পেঁয়াজ ১ কেজি,রসুন ১ কেজি,আদা ১ কেজি,আলু ১ কেজি,শুকনা মরিচ ১০০ গ্রাম,মরিচ গুঁড়া ২০০ গ্রাম,হলুদ গুঁড়া ২০০ গ্রাম,ধনিয়া গুঁড়া ২০০ গ্রাম,জিরা ১০০ গ্রাম,দারুচিনি ৫০ গ্রাম,এলাচ ২৫ গ্রাম,লবঙ্গ ২৫ গ্রাম,তেজপাতা ৫০ গ্রাম,পাঁচফোড়ন ১০০ গ্রাম,ডিম ১ হালি,গুঁড়া দুধ ৫০০ গ্রাম,চা পাতা ২০০ গ্রাম,কফি ৫০ গ্রাম,বিস্কুট ১ প্যাকেট,চানাচুর ১ প্যাকেট,নুডুলস ১ প্যাকেট,সেমাই ১ প্যাকেট,মুড়ি ৫০০ গ্রাম,চিড়া ৫০০ গ্রাম,টমেটো সস ১ বোতল,গায়ে মাখা সাবান,কাপড় কাচার সাবান,ডিটারজেন্ট ৫০০ গ্রাম,শ্যাম্পু ১ বোতল,টুথপেস্ট,দিয়াশলাই ১ ডজন'.split(',');
+function master(){var c=0,R='';return '<h2>সাধারণ ৫০টি পণ্যের দাম বসান</h2><p>বাংলা বা ইংরেজি সংখ্যায় দাম লিখুন। লেখা শেষে ঘরের বাইরে চাপ দিলে সেভ হবে।</p>'+MP.map(function(n,i){var x=D.shops[me].p.find(function(p){return p[0]==n});var off=(D.shops[me].x||[]).indexOf(n)>=0;if(off){R+=btn('drop:'+i,'+ '+n)+' ';return ''}c++;return '<div class="card'+(off?' off':'')+'">'+pic(n)+'<div>'+bn(c)+'. '+n+(off?'<p>দোকানে নেই</p>':'')+'</div><input type="text" inputmode="numeric"'+(off?' disabled':'')+' data-p="'+i+'" aria-label="'+n+' দাম" placeholder="দাম" style="width:80px;margin:0" value="'+(x?x[1]:'')+'">'+btn('drop:'+i,off?'ফেরত':'দোকানে নেই')+'</div>'}).join('')+(R?'<details><summary>বাদ দেওয়া পণ্য ফেরত আনুন</summary>'+R+'</details>':'')}
+document.addEventListener('change',function(e){var t=e.target,i=t.dataset.p;if(i===undefined)return;var box=t.parentNode.querySelector('div'),s=box.querySelector('.sv')||box.appendChild(document.createElement('p'));s.className='sv';var val=+num(t.value);if(!(val>0)){s.style.color='var(--brand)';s.textContent=t.value?'সঠিক দাম লিখুন, সেভ হয়নি':'';return}var P=D.shops[me].p,x=P.find(function(p){return p[0]==MP[i]});if(x)x[1]=val;else P.push([MP[i],val,'🛍️']);try{localStorage.setItem('bazar2',JSON.stringify(D));s.style.color='#1b9e4b';s.textContent='সেভড ✓'}catch(err){s.style.color='var(--brand)';s.textContent='সেভ হয়নি'}});
+function img(n,i){var m=D.shops[i].img;return m&&m[n]?'<img src="'+esc(m[n])+'" alt="'+esc(n)+'">':''}
+function pic(n){return '<label class="ph" title="ছবি যোগ করুন">'+(img(n,me)||'📷')+'<input type="file" accept="image/*" data-n="'+esc(n)+'" hidden></label>'}
+document.addEventListener('change',function(e){var t=e.target,n=t.dataset.n;if(!n||!t.files[0])return;var S=D.shops[me],u=URL.createObjectURL(t.files[0]),m=new Image();
+m.onload=function(){var k=Math.min(1,240/Math.max(m.width,m.height)),c=document.createElement('canvas');c.width=m.width*k;c.height=m.height*k;var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(m,0,0,c.width,c.height);(S.img||(S.img={}))[n]=c.toDataURL('image/jpeg',.7);URL.revokeObjectURL(u);var note='ছবি যোগ হয়েছে।';try{localStorage.setItem('bazar2',JSON.stringify(D))}catch(x){note='জায়গা নেই, ছবিটা সেভ হয়নি।'}var y=scrollY;draw();$('msg').textContent=note;scrollTo(0,y)};
+m.onerror=function(){$('msg').textContent='এই ছবিটা খোলা যায়নি। অন্য ছবি দিন।';scrollTo(0,0)};m.src=u});
+document.addEventListener('change',function(e){if(e.target.id=='ct'){D.shops[me].ct=+e.target.value;save()}});
+var seq=[];
+function keys(){return seq.filter(function(i){return cart[i]})}
+function put(i){if(!cart[i])seq=seq.filter(function(x){return x!=i}).concat(i);cart[i]=(cart[i]||0)+1}
+function split(s){s=s.normalize('NFC').replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d)}).replace('আধা','0.5').replace('দেড়'.normalize('NFC'),'1.5');var m=s.match(/^([^0-9]*)([0-9.]*)\s*(.*)$/);return {k:m[1].trim(),n:parseFloat(m[2]),u:m[3].trim()}}
+function ford(){var W={'কেজি':['w',1000],'গ্রাম':['w',1],'লিটার':['v',1000],'মিলি':['v',1]},t=0,r=(F.ford||'').split(/[\n,]/).filter(function(l){return l.trim()}).map(function(l){var a=split(l.trim()),P=shop===null?[]:D.shops[shop].p.filter(function(p){return !p[3]}),c=P.filter(function(p){return split(p[0]).k==a.k});if(!c.length&&a.k)c=P.filter(function(p){return split(p[0]).k.includes(a.k)});var price=null;if(c.length==1){var b=split(c[0][0]),q=null,x=W[a.u],y=W[b.u];if(isNaN(a.n))q=1;else if(!a.u)q=a.n;else if(x&&y&&x[0]==y[0])q=a.n*x[1]/((b.n||1)*y[1]);else if(a.u==b.u)q=a.n/(b.n||1);if(q!==null){price=Math.round(q*c[0][1]);t+=price}}return {l:l.trim(),price:price}});return {r:r,t:t}}
+function fl(){var f=ford(),s=keys().length;return f.r.map(function(x,n){return '<div class="card"><div>'+bn(s+n+1)+'. '+esc(x.l)+'</div><b>'+(x.price===null?'দাম দোকানদার জানাবেন':bn(x.price)+' টাকা')+'</b></div>'}).join('')+'<h2>মোট: '+bn(sum()+f.t)+' টাকা</h2>'}
+function sk(s){var B={'কখ':'k','গঘ':'g','ঙংঞণন':'n','চছ':'c','জঝয':'j','টঠতথৎ':'t','ডঢদধ':'d','প':'p','ফ':'f','বভ':'b','ম':'m','র':'r','ল':'l','শষস':'s','হ':'h'};
+s=s.toLowerCase().normalize('NFD').replace(/\u09af\u09bc/g,'').replace(/[\u09a1\u09a2]\u09bc/g,'\u09b0').replace(/[\u0980-\u09ff]/g,function(c){for(var k in B)if(k.includes(c))return B[k];return ''});
+s=s.replace(/ch/g,'c').replace(/([sktgdbj])h/g,'$1').replace(/ph/g,'f').replace(/ng/g,'n').replace(/z/g,'j').replace(/v/g,'b').replace(/q/g,'k').replace(/[aeiouwy]/g,'').replace(/(.)\1+/g,'$1');return s.split(/[^a-z]+/).filter(Boolean)}
+function near(a,b){if(Math.abs(a.length-b.length)>1)return false;var i=0;while(i<a.length&&a[i]==b[i])i++;return a.slice(i+1)==b.slice(i+1)||a.slice(i+1)==b.slice(i)||a.slice(i)==b.slice(i+1)}
+function find(s,q){if(!q||s.toLowerCase().includes(q.toLowerCase()))return true;var Q=sk(q),T=sk(s);return Q.length>0&&Q.every(function(w){return T.some(function(t){return t.indexOf(w)==0||(w.length>2&&near(t,w))})})}
+var CW={'উত্তরা পূর্ব':'1','উত্তরা পশ্চিম':'1 51','তুরাগ':'52 53 54','উত্তরখান':'44 45 46','দক্ষিণখান':'47 48 49 50','বিমানবন্দর':'1','খিলক্ষেত':'17 43','পল্লবী':'2 3 5 6','রূপনগর':'6 7','মিরপুর মডেল':'7 8 11 12 13 14','শাহ আলী':'8 9 10','দারুস সালাম':'9 10 11','কাফরুল':'4 14 16','ভাসানটেক':'15','ক্যান্টনমেন্ট':'15','বনানী':'19 20','গুলশান':'18 19','ভাটারা':'39 40','বাড্ডা':'21 37 38 41 42','রামপুরা':'22 23','হাতিরঝিল':'35 36','তেজগাঁও':'26 27','তেজগাঁও শিল্পাঞ্চল':'24 25','শেরেবাংলা নগর':'27 28','মোহাম্মদপুর':'29 30 31 32 33 34','আদাবর':'30 33',
+'ধানমন্ডি':'15','কলাবাগান':'16 17','নিউমার্কেট':'18','হাজারীবাগ':'14 22','রমনা মডেল':'19 20','শাহবাগ':'20 21','পল্টন মডেল':'13','মতিঝিল':'8 9 10','শাহজাহানপুর':'11 12','খিলগাঁও':'1 2 3 74 75','সবুজবাগ':'4 5 73','মুগদা':'6 7 71 72','লালবাগ':'23 24 25 26','চকবাজার মডেল':'27 28 29 30 31','বংশাল':'32 33 34 35','কোতোয়ালী':'36 37','সূত্রাপুর':'42 43 44','ওয়ারী':'38 39 41','গেন্ডারিয়া':'40 45 46','শ্যামপুর':'47 51 52 53 54','কদমতলী':'52 53 58 59 60 61','যাত্রাবাড়ী':'48 49 50 61 62 63 64 65','ডেমরা':'66 67 68 69 70','কামরাঙ্গীরচর':'55 56 57'};
+TH['ঢাকা']='সাভার মডেল,আশুলিয়া,ধামরাই,কেরানীগঞ্জ মডেল,দক্ষিণ কেরানীগঞ্জ,নবাবগঞ্জ,দোহার,'+Object.keys(CW).join();
+var rp=[];
+function num(s){return String(s).trim().replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d)})}
+function rdone(){return rp.length>3&&rp[rp.length-1].indexOf('ওয়ার্ড')==0}
+function areaPick(){var h='<p>দোকানের এলাকা</p>',old=path;for(var L=0;L<=rp.length;L++){if(L==rp.length&&rdone())break;path=rp.slice(0,L);var O=L?opts():DV;if(!O.length)break;var name=L==0?'বিভাগ':L==1?'জেলা':L==2?'থানা':O[0].indexOf('ওয়ার্ড')==0?'ওয়ার্ড':'পৌরসভা / ইউনিয়ন';h+='<select data-l="'+L+'" aria-label="'+name+'"><option value="">'+name+' বেছে নিন</option>'+O.map(function(n){return '<option'+(rp[L]==n?' selected':'')+'>'+n+'</option>'}).join('')+'</select>'}path=old;return h}
+document.addEventListener('change',function(e){var t=e.target,L=t.dataset.l;if(L===undefined)return;rp=rp.slice(0,+L);if(t.value)rp.push(t.value);var y=scrollY;draw();scrollTo(0,y)});
+var ru='';
+function hm(t){return t?new Date(t).toLocaleTimeString('bn-BD',{hour:'numeric',minute:'2-digit'}):''}
+function uname(u){var c=(D.users||[]).find(function(a){return a.t==u});return c?c.n:u}
+function bubbles(s,u,mine){return '<div class="chat">'+(D.shops[s].ch||[]).filter(function(x){return x.u==u}).map(function(x){return '<div class="bub'+(x.f==mine?' me':'')+'">'+esc(x.t)+'<small>'+hm(x.at)+'</small></div>'}).join('')+'</div>'}
+function comp(id,a){return '<div class="comp">'+field(id,'মেসেজ লিখুন')+'<button class="go" data-x="'+a+'" aria-label="পাঠান">➤</button></div>'}
+document.addEventListener('keydown',function(e){var c=e.target.closest&&e.target.closest('.comp');if(c&&e.key=='Enter'&&!e.isComposing)c.querySelector('button').click()});
+function inbox(){var U=[],L={};(D.shops[me].ch||[]).forEach(function(x){if(U.indexOf(x.u)<0)U.push(x.u);L[x.u]=x});return '<h2>মেসেজ</h2>'+(U.sort(function(a,b){return (L[b].at||0)-(L[a].at||0)}).map(function(u){return '<button class="thread" data-x="thread:'+u+'"><b class="av">'+esc(uname(u).charAt(0))+'</b><span><b>'+esc(uname(u))+'</b><small>'+(L[u].f=='s'?'আপনি: ':'')+esc(L[u].t)+'</small></span><small>'+hm(L[u].at)+'</small></button>'}).join('')||'<p>এখনো কোনো মেসেজ নেই।</p>')}
+function riderArea(){var old=rp;rp=(D.ra||{})[D.users[D.u].t]||[];var h=areaPick().replace(/data-l=/g,'data-r=').replace('দোকানের এলাকা','আমার ডেলিভারি এলাকা (কমপক্ষে থানা বেছে নিন)');rp=old;return h}
+document.addEventListener('change',function(e){var t=e.target,L=t.dataset.r;if(L===undefined)return;var u=D.users[D.u].t,R=D.ra||(D.ra={}),a=(R[u]||[]).slice(0,+L);if(t.value)a.push(t.value);R[u]=a;save();var y=scrollY;draw();scrollTo(0,y)});
+function rider(){var me_=D.users[D.u].t,A=(D.ra||{})[me_]||[],done=D.orders.filter(function(o){return o.dm==me_&&o.st==3}),mine='',free='';D.orders.forEach(function(o,i){var S=D.shops[o.s],base='<div class="card"><div><b>'+esc(S.n)+'</b><p>দোকান: '+esc(S.a)+'<br>'+esc(loc(S).split('/').join(' › '))+'<br>আপনার আয়: '+bn(o.fee||0)+' টাকা</p>';
+if(o.st==1&&!o.dm&&A.length>2&&(loc(S)+'/').indexOf(A.join('/')+'/')==0)free+=base+btn('take:'+i,'ডেলিভারি নিন','go')+'</div></div>';
+if(o.dm==me_&&(o.st==1||o.st==2))mine+=base+'<p>'+esc(o.items)+'<br>ক্রেতা: '+esc(o.who)+', '+esc(o.tel)+'<br><b>ক্রেতার কাছে নেবেন: '+bn(o.sum+(o.fee||0))+' টাকা</b></p>'+btn('ride:'+i,o.st==1?'দোকান থেকে নিয়েছি':'পৌঁছে দিয়েছি','go')+'</div></div>'});
+return riderArea()+'<div class="card"><div><p>মোট আয়</p><h2>'+bn(done.reduce(function(t,o){return t+(o.fee||0)},0))+' টাকা</h2><p>ডেলিভারি সম্পন্ন: '+bn(done.length)+'টি</p></div></div><h2>আমার চলমান কাজ</h2>'+(mine||'<p>এখন কোনো কাজ নেই।</p>')+'<h2>নতুন অর্ডার</h2>'+(free||'<p>'+(A.length<3?'নতুন অর্ডার দেখতে ওপরে থানা বেছে নিন।':'এই এলাকায় এখন কোনো নতুন অর্ডার নেই।')+'</p>')}
+document.addEventListener('change',function(e){if(e.target.id=='fee'){D.shops[me].fee=+e.target.value;save()}});
+var dc=null;
+var reg=false;
+function draw(){var h='',top='<h1>আমার বাজার</h1>';
+if(D.u==null){$('head').innerHTML=top+(reg?'নতুন অ্যাকাউন্ট খুলুন':'লগইন করুন');$('app').innerHTML='<h2>'+(reg?'রেজিস্ট্রেশন':'লগইন')+'</h2>'+(reg?field('rn','আপনার নাম'):'')+field('rt','মোবাইল নম্বর','tel')+btn(reg?'signup':'login',reg?'রেজিস্ট্রেশন করুন':'লগইন করুন','go')+' '+btn('mode',reg?'অ্যাকাউন্ট আছে':'নতুন অ্যাকাউন্ট');$('cb').innerHTML=$('nav').innerHTML='';return}
+if(view=='home'&&shop===null&&!path.length){top='<button class="out" data-x="logout">লগআউট</button>'+top+esc(D.users[D.u].n)+', স্বাগতম';h='<h2>আপনার বিভাগ বেছে নিন</h2><div class="dv">'+DV.map(function(n,i){return '<button data-x="div:'+i+'"><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> '+n+'<small>'+bn(DS[i].split(',').length)+'টি জেলা · দোকান দেখুন</small></span></button>'}).join('')+'</div>'}
+else if(view=='home'&&shop===null&&!end()){top='<button data-x="back">ফিরে যান</button><h1>'+path[path.length-1]+'</h1>'+path.join(' › ');h='<h2>'+(path.length==3&&path[2]!='ঝিকরগাছা'?'ওয়ার্ড':['জেলা','থানা','পৌরসভা / ইউনিয়ন','ওয়ার্ড'][path.length-1])+' বেছে নিন</h2>'+(opts().map(function(n,i){return '<div class="card"><div><b>'+n+'</b></div>'+btn('div:'+i,'দেখুন','go')+'</div>'}).join('')||'<p>এই এলাকার তালিকা এখনো যোগ করা হয়নি।</p>')}
+else if(view=='home'&&shop===null){top='<button data-x="back">ফিরে যান</button><h1>'+path[path.length-1]+'</h1>'+field('q','দোকান, এলাকা বা পণ্য খুঁজুন');h='<h2>দোকান</h2><div id="list">'+shops()+'</div>'}
+else if(view=='home'){var S=D.shops[shop];top='<button data-x="back">ফিরে যান</button><h1>'+esc(S.n)+'</h1>'+esc(S.a);
+h=btn('go:chat','💬 দোকানদারকে মেসেজ করুন','wide')+(S.p.length?'<h2>পণ্যসমূহ ('+bn(S.p.length)+'টি)</h2>':'<div class="empty"><div>🛍️</div><b>দোকানদার এখনো পণ্য যোগ করেননি</b><p>নিচের বাটনে চাপ দিয়ে দরকারি জিনিসের ফর্দ পাঠান।</p></div>')+'<div class="grid">'+S.p.map(function(x,i){return '<div class="item'+(x[3]?' off':'')+'"><span class="ic">'+(img(x[0],shop)||x[2])+'</span><b>'+esc(x[0])+'</b><p>'+bn(x[1])+' টাকা</p>'+(x[3]?'<p>শেষ হয়ে গেছে</p>':cart[i]?btn('less:'+i,'−')+' <b>'+bn(cart[i])+'</b> '+btn('add:'+i,'+'):btn('add:'+i,'ঝুড়িতে নিন')+' '+btn('buy:'+i,'কিনুন','go'))+'</div>'}).join('')+'</div>'}
+else if(view=='cart'){h='<h2>আপনার ঝুড়ি</h2>';if(shop===null)h+='<p>ঝুড়ি খালি। আগে একটি দোকান বেছে নিন।</p>';else{h+=keys().map(function(i,n){var x=D.shops[shop].p[i];return '<div class="card"><div>'+bn(n+1)+'. '+esc(x[0])+' × '+bn(cart[i])+'</div><b>'+bn(x[1]*cart[i])+' টাকা</b></div>'}).join('')+'<textarea id="ford" rows="3" placeholder="বাড়তি ফর্দ, যেমন: হলুদ ১০০ গ্রাম" aria-label="ফর্দ">'+esc(F.ford||'')+'</textarea><p>প্রতি লাইনে একটা পণ্য লিখুন।</p><div id="fl">'+fl()+'</div>'+field('who','নাম ও ঠিকানা')+field('tel','মোবাইল নম্বর','tel')+'<p>ডেলিভারি চার্জ: '+bn(D.shops[shop].fee==null?30:D.shops[shop].fee)+' টাকা (আলাদা)</p><h2>কত সময়ের মধ্যে চান?</h2><select id="dl" aria-label="ডেলিভারির সময়">'+['৩০ মিনিট','১ ঘণ্টা','২ ঘণ্টা','৪ ঘণ্টা'].map(function(n){return '<option'+((F.dl||'১ ঘণ্টা')==n?' selected':'')+'>'+n+'</option>'}).join('')+'</select>'+btn('order','অর্ডার নিশ্চিত করুন','go')}}
+else if(view=='chat'&&shop!==null){top='<button data-x="go:home">ফিরে যান</button><h1>'+esc(D.shops[shop].n)+'</h1>দোকানদারের সাথে কথা';h=(D.shops[shop].ch||[]).some(function(x){return x.u==D.users[D.u].t})?bubbles(shop,D.users[D.u].t,'c'):'<p>পণ্য বা দাম নিয়ে প্রশ্ন লিখুন।</p>'}
+else if(view=='reply'){top='<button data-x="go:owner">ফিরে যান</button><h1>'+esc(uname(ru))+'</h1>'+esc(ru);h=bubbles(me,ru,'s')}
+else if(view=='rider'){top+='ডেলিভারি প্যানেল';h=rider()}
+else if(view=='orders')h='<h2>আমার অর্ডার</h2>'+orders();
+else{top+='দোকানদার প্যানেল';h='<h2>আমার দোকান</h2><select id="me" aria-label="দোকান">'+D.shops.map(function(s,i){return '<option value="'+i+'"'+(i==me?' selected':'')+'>'+esc(s.n)+'</option>'}).join('')+'</select>'+inbox()+'<h2>ডেলিভারি চার্জ</h2><select id="fee" aria-label="ডেলিভারি চার্জ">'+[0,20,30,40,50,60,80,100].map(function(n){var c=D.shops[me].fee;return '<option value="'+n+'"'+((c==null?30:c)==n?' selected':'')+'>'+bn(n)+' টাকা</option>'}).join('')+'</select><h2>অর্ডার বাতিলের সময়সীমা</h2><select id="ct" aria-label="বাতিলের সময়সীমা">'+[0,2,5,10,15,30].map(function(n){var c=D.shops[me].ct;return '<option value="'+n+'"'+((c==null?5:c)==n?' selected':'')+'>'+(n?bn(n)+' মিনিট':'বাতিল করা যাবে না')+'</option>'}).join('')+'</select><h2>অর্ডার</h2>'+orders(1)+master()+'<h2>পণ্য ও স্টক</h2>'+D.shops[me].p.map(function(x,i){return '<div class="card">'+pic(x[0])+'<div>'+esc(x[0])+'<p>'+bn(x[1])+' টাকা</p></div>'+btn('stock:'+i,x[3]?'শেষ':'আছে')+'</div>'}).join('')+field('pn','নতুন পণ্যের নাম ও ওজন')+field('pp','দাম (টাকা)','text')+btn('newp','পণ্য যোগ করুন','go')+'<h2>নতুন দোকান রেজিস্ট্রেশন</h2>'+field('sn','দোকানের নাম')+field('sa','বাজার বা এলাকা')+areaPick()+btn('reg','দোকান খুলুন','go')}
+$('head').innerHTML=top;$('app').innerHTML=h;
+var c=Object.keys(cart).length;
+$('cb').innerHTML=view=='chat'?comp('mc','send'):view=='reply'?comp('mr'+ru,'reply:'+ru):view=='home'&&shop!==null?'<button id="cartbar" data-x="go:cart">'+(c?'ঝুড়ি দেখুন, '+bn(sum())+' টাকা':'ফর্দ লিখে অর্ডার দিন')+'</button>':'';
+$('nav').innerHTML=[['home','বাজার','M3 11l9-8 9 8M5 10v10h14V10'],['cart','ঝুড়ি','M4 9h16l-2 11H6zM8 9l4-6 4 6'],['orders','অর্ডার','M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10'],['owner','দোকানদার','M4 10v10h16V10M3 9l2-5h14l2 5zM10 20v-6h4v6'],['rider','ডেলিভারি','M3 6h11v10H3zM14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z']].map(function(n){return '<button data-x="go:'+n[0]+'"'+(view==n[0]?' aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+n[2]+'"/></svg>'+n[1]+'</button>'}).join('')}
+document.addEventListener('input',function(e){var t=e.target;if(t.id=='me'){me=+t.value;draw();return}F[t.id]=t.value;if(t.id=='ford')$('fl').innerHTML=fl();if(t.id=='q'){q=t.value.trim();$('list').innerHTML=shops()}});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-x]');if(!b)return;var a=b.dataset.x.split(':'),k=a[0],i=a[1],m='';
+function v(n){return (F[n]||'').trim()}
+if(k=='go')view=i;
+else if(k=='open'){if(shop!==+i){cart={};F.ford=''}shop=+i}
+else if(k=='back'){if(shop===null)path.pop();else{shop=null;cart={};F.ford=''}q=F.q=''}
+else if(k=='div'){path.push(path.length?opts()[i]:DV[i]);q=F.q=''}
+else if(k=='add')put(i);
+else if(k=='buy'){if(!cart[i])put(i);view='cart'}
+else if(k=='less'){if(!--cart[i])delete cart[i]}
+else if(k=='order'){var it=keys().map(function(j){return D.shops[shop].p[j][0]+' × '+bn(cart[j])});if(v('ford'))it.push('ফর্দ: '+v('ford'));
+if(!it.length||!v('who')||!v('tel'))m='পণ্য বা ফর্দ, নাম-ঠিকানা ও মোবাইল নম্বর দিন।';else{D.orders.unshift({s:shop,items:it.join(', '),who:v('who'),tel:v('tel'),sum:sum()+ford().t,fee:D.shops[shop].fee==null?30:D.shops[shop].fee,st:0,at:Date.now(),dl:F.dl||'১ ঘণ্টা',ct:D.shops[shop].ct==null?5:D.shops[shop].ct});cart={};F.ford='';shop=null;view='orders';m='অর্ডার পাঠানো হয়েছে।'}}
+else if(k=='next')D.orders[i].st++;
+else if(k=='cancel'){var o=D.orders[i];if(view!='owner'&&o.ct!=null&&Date.now()>=o.at+o.ct*60000)m='বাতিল করার সময় শেষ হয়ে গেছে।';else o.st=4}
+else if(k=='got'){D.orders[i].got=1;D.orders[i].st=3}
+else if(k=='rate'){if(!v('r'+i))m='আগে তারা বেছে নিন।';else{D.orders[i].r=+v('r'+i);D.orders[i].fb=v('fb'+i);delete F['r'+i];delete F['fb'+i];m='মতামতের জন্য ধন্যবাদ।'}}
+else if(k=='send'&&v('mc')){var S=D.shops[shop];(S.ch||(S.ch=[])).push({u:D.users[D.u].t,f:'c',t:v('mc'),at:Date.now()});F.mc=''}
+else if(k=='reply'&&v('mr'+i)){D.shops[me].ch.push({u:i,f:'s',t:v('mr'+i),at:Date.now()});F['mr'+i]=''}
+else if(k=='thread'){ru=i;view='reply'}
+else if(k=='take'){var o=D.orders[i];if(o.st==1&&!o.dm)o.dm=D.users[D.u].t}
+else if(k=='ride'){var o=D.orders[i];if(o.st<3)o.st++}
+else if(k=='del'){if(dc!==i+view)dc=i+view;else{D.orders[i][view=='owner'?'ho':'hc']=1;dc=null;m='অর্ডারটা মুছে ফেলা হয়েছে।'}}
+else if(k=='mode')reg=!reg;
+else if(k=='signup'||k=='login'){var U=D.users||(D.users=[]),t=num(v('rt')),n=U.findIndex(function(u){return u.t==t});
+if(!/^01[0-9]{9}$/.test(t))m='ইংরেজি সংখ্যায় ১১ ডিজিটের মোবাইল নম্বর দিন।';
+else if(k=='login'&&n<0)m='এই নম্বরে অ্যাকাউন্ট নেই। আগে রেজিস্ট্রেশন করুন।';
+else if(k=='signup'&&n>=0)m='এই নম্বরে অ্যাকাউন্ট আছে। লগইন করুন।';
+else if(k=='signup'&&!v('rn'))m='আপনার নাম লিখুন।';
+else{if(k=='signup')n=U.push({n:v('rn'),t:t})-1;D.u=n;F.who=U[n].n;F.tel=t;view='home'}}
+else if(k=='logout'){D.u=null;F={};cart={};shop=null;path=[];q='';view='home';reg=false}
+else if(k=='drop'){var S=D.shops[me],X=S.x||(S.x=[]),j=X.indexOf(MP[i]);if(j>=0)X.splice(j,1);else{X.push(MP[i]);S.p=S.p.filter(function(p){return p[0]!=MP[i]});if(shop===me)cart={}}}
+else if(k=='stock'){var x=D.shops[me].p[i];x[3]=!x[3];if(shop===me)delete cart[i]}
+else if(k=='newp'){if(!v('pn')||!(+num(v('pp'))>0))m='পণ্যের নাম ও সঠিক দাম লিখুন।';else{D.shops[me].p.push([v('pn'),+num(v('pp')),'🛍️']);F.pn=F.pp='';m='পণ্য যোগ হয়েছে।'}}
+else if(k=='reg'){if(!v('sn')||!v('sa')||!rdone())m='দোকানের নাম ও বাজার লিখুন, আর ওয়ার্ড পর্যন্ত এলাকা বেছে নিন।';else{me=D.shops.push({n:v('sn'),a:v('sa'),l:rp.join('/'),p:[]})-1;rp=[];F.sn=F.sa='';m='দোকান খোলা হয়েছে। এবার পণ্য যোগ করুন।'}}
+save();draw();$('msg').textContent=m;if(k=='go'||k=='div'||k=='back'||k=='buy'||k=='open'||k=='order'||k=='reg')scrollTo(0,0);if(view=='chat'||view=='reply'||k=='thread')scrollTo(0,1e6)});
+draw();
+</script>
+</body>
+</html>
