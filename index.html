@@ -202,9 +202,25 @@ var UID=null,stop=null;
 firebase.initializeApp({apiKey:"AIzaSyCdlTBWop3Xnrg7zIWPI-mEfCqQcE3uM7s",authDomain:"amar-bazar-3b057.firebaseapp.com",projectId:"amar-bazar-3b057",appId:"1:1019174063217:web:18115dcddf78fcf2945fd0"});
 var auth=firebase.auth(),db=firebase.firestore();
 function say(t){$('msg').textContent=t;scrollTo(0,0)}
-function clean(x){return JSON.stringify(x,function(k,v){return k.charAt(0)=='_'?undefined:v})}
+function clean(x){return JSON.stringify(x,function(k,v){return k.charAt(0)=='_'||k=='ch'||k=='s'?undefined:v})}
+var O={},M={},subs=[];
+function sidx(id){return D.shops.findIndex(function(s){return s._id==id})}
+function build(){
+  D.orders=Object.keys(O).map(function(id){var x=O[id],o=JSON.parse(x.j);o._id=id;o._j=x.j;o._sid=x.sid;o.s=sidx(x.sid);return o}).filter(function(o){return o.s>=0}).sort(function(a,b){return b.at-a.at});
+  D.shops.forEach(function(s){s.ch=[]});
+  Object.keys(M).map(function(id){var m=M[id];m._id=id;return m}).sort(function(a,b){return a.at-b.at}).forEach(function(m){
+    var S=D.shops[sidx(m.sid)];if(S)S.ch.push({_id:m._id,_b:m.buyer,u:m.u,f:m.f,t:m.t,at:m.at});
+    if(m.n&&!D.users.some(function(a){return a.t==m.u}))D.users.push({t:m.u,n:m.n})});
+}
+function refresh(){
+  var a=document.activeElement,id=a.id;if(a.tagName=='SELECT'||(a.tagName=='INPUT'&&!id))return;
+  var y=scrollY;draw();scrollTo(0,y);if(id&&$(id))$(id).focus()}
+function watch(col,store){['buyer','owner'].forEach(function(k){
+  subs.push(db.collection(col).where(k,'==',UID).onSnapshot(function(q){
+    q.docs.forEach(function(d){store[d.id]=d.data()});build();if(ready)refresh()},function(e){say('তথ্য আনা যায়নি: '+e.code)}))})}
 var base=draw;
 draw=function(){
+  if(view=='rider'&&D.u!=null){var w=view;view='orders';base();view=w;$('head').innerHTML='<h1>আমার বাজার</h1>ডেলিভারি প্যানেল';$('app').innerHTML='<p>অনলাইন ডেলিভারি পরের ধাপে চালু হবে।</p>';return}
   if(view=='owner'&&D.u!=null){
     var own=D.shops.findIndex(function(s){return s._o==UID});
     if(own<0){var v=view;view='orders';base();view=v;
@@ -222,10 +238,24 @@ function sync(){
     if(!s._id){var r=db.collection('shops').doc();s._id=r.id;s._o=UID;s._at=Date.now();s._j=j;r.set({owner:UID,at:s._at,data:j}).catch(fail)}
     else if(s._o==UID&&s._j!==j){s._j=j;db.collection('shops').doc(s._id).update({data:j}).catch(fail)}
   })}
+function syncMore(){
+  if(!UID||!ready)return;
+  D.orders.forEach(function(o){
+    var S=D.shops[o.s],j=clean(o);
+    if(!o._id){var r=db.collection('orders').doc();o._id=r.id;o._j=j;o._sid=S._id;var d={buyer:UID,owner:S._o,sid:S._id,j:j};O[r.id]=d;r.set(d).catch(fail)}
+    else if(o._j!==j){o._j=j;O[o._id].j=j;db.collection('orders').doc(o._id).update({j:j}).catch(fail)}
+  });
+  D.shops.forEach(function(S){(S.ch||[]).forEach(function(c){
+    if(c._id)return;
+    var buyer=UID;if(c.f=='s'){var p=S.ch.find(function(x){return x.u==c.u&&x._b});if(!p)return;buyer=p._b}
+    var r=db.collection('msgs').doc(),d={buyer:buyer,owner:S._o,sid:S._id,f:c.f,u:c.u,t:c.t,at:c.at,n:c.f=='c'?D.users[0].n:''};
+    c._id=r.id;c._b=buyer;M[r.id]=d;r.set(d).catch(fail)})})}
+window.addEventListener('click',function(){setTimeout(syncMore,0)},true);
 function fail(e){say('অনলাইনে সেভ হয়নি: '+e.code)}
 setInterval(sync,1500);
 auth.onAuthStateChanged(function(u){
   if(stop){stop();stop=null}
+  subs.forEach(function(x){x()});subs=[];O={};M={};
   ready=false;UID=u?u.uid:null;
   if(!u){D={shops:[],orders:[]};draw();return}
   var t=u.email.split('@')[0];
@@ -233,15 +263,15 @@ auth.onAuthStateChanged(function(u){
   stop=db.collection('shops').orderBy('at').onSnapshot(function(q){
     var a=D.shops[shop]&&D.shops[shop]._id,b=D.shops[me]&&D.shops[me]._id;
     D.shops=q.docs.map(function(d){var x=d.data(),s=JSON.parse(x.data);s._id=d.id;s._o=x.owner;s._at=x.at;s._j=x.data;return s});
-    ready=true;
+    ready=true;build();
     var i=D.shops.findIndex(function(s){return s._id==a});shop=i<0?null:i;
     me=Math.max(0,D.shops.findIndex(function(s){return s._id==b}));
     if(!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){var y=scrollY;draw();scrollTo(0,y)}
-  },function(e){say('তথ্য আনা যায়নি: '+e.code)})});
+  },function(e){say('তথ্য আনা যায়নি: '+e.code)});
+  watch('orders',O);watch('msgs',M)});
 window.addEventListener('click',function(e){
   var b=e.target.closest('[data-x]');if(!b)return;var k=b.dataset.x.split(':')[0];
-  if(k=='order'||k=='send'||k=='reply'){e.stopPropagation();say('অনলাইন অর্ডার ও মেসেজ পরের ধাপে চালু হবে।')}
-  else if(k=='logout'){auth.signOut()}
+  if(k=='logout'){auth.signOut()}
   else if(k=='signup'||k=='login'){e.stopPropagation();
     var t=num(F.rt||''),p=F.pw||'',n=(F.rn||'').trim(),mail=t+'@amarbazar.app';
     if(!/^01[0-9]{9}$/.test(t))return say('১১ ডিজিটের মোবাইল নম্বর দিন।');
