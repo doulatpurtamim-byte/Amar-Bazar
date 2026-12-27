@@ -141,7 +141,7 @@ document.addEventListener('change',function(e){if(e.target.id=='fee'){D.shops[me
 var dc=null;
 var reg=false;
 function draw(){var h='',top='<h1>আমার বাজার</h1>';
-if(D.u==null){$('head').innerHTML=top+(reg?'নতুন অ্যাকাউন্ট খুলুন':'লগইন করুন');$('app').innerHTML='<h2>'+(reg?'রেজিস্ট্রেশন':'লগইন')+'</h2>'+(reg?field('rn','আপনার নাম'):'')+field('rt','মোবাইল নম্বর','tel')+btn(reg?'signup':'login',reg?'রেজিস্ট্রেশন করুন':'লগইন করুন','go')+' '+btn('mode',reg?'অ্যাকাউন্ট আছে':'নতুন অ্যাকাউন্ট');$('cb').innerHTML=$('nav').innerHTML='';return}
+if(D.u==null){$('head').innerHTML=top+(reg?'নতুন অ্যাকাউন্ট খুলুন':'লগইন করুন');$('app').innerHTML='<h2>'+(reg?'রেজিস্ট্রেশন':'লগইন')+'</h2>'+(reg?field('rn','আপনার নাম'):'')+field('rt','মোবাইল নম্বর','tel')+field('pw','পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)','password')+btn(reg?'signup':'login',reg?'রেজিস্ট্রেশন করুন':'লগইন করুন','go')+' '+btn('mode',reg?'অ্যাকাউন্ট আছে':'নতুন অ্যাকাউন্ট');$('cb').innerHTML=$('nav').innerHTML='';return}
 if(view=='home'&&shop===null&&!path.length){top='<button class="out" data-x="logout">লগআউট</button>'+top+esc(D.users[D.u].n)+', স্বাগতম';h='<h2>আপনার বিভাগ বেছে নিন</h2><div class="dv">'+DV.map(function(n,i){return '<button data-x="div:'+i+'"><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> '+n+'<small>'+bn(DS[i].split(',').length)+'টি জেলা · দোকান দেখুন</small></span></button>'}).join('')+'</div>'}
 else if(view=='home'&&shop===null&&!end()){top='<button data-x="back">ফিরে যান</button><h1>'+path[path.length-1]+'</h1>'+path.join(' › ');h='<h2>'+(path.length==3&&path[2]!='ঝিকরগাছা'?'ওয়ার্ড':['জেলা','থানা','পৌরসভা / ইউনিয়ন','ওয়ার্ড'][path.length-1])+' বেছে নিন</h2>'+(opts().map(function(n,i){return '<div class="card"><div><b>'+n+'</b></div>'+btn('div:'+i,'দেখুন','go')+'</div>'}).join('')||'<p>এই এলাকার তালিকা এখনো যোগ করা হয়নি।</p>')}
 else if(view=='home'&&shop===null){top='<button data-x="back">ফিরে যান</button><h1>'+path[path.length-1]+'</h1>'+field('q','দোকান, এলাকা বা পণ্য খুঁজুন');h='<h2>দোকান</h2><div id="list">'+shops()+'</div>'}
@@ -152,7 +152,7 @@ else if(view=='chat'&&shop!==null){top='<button data-x="go:home">ফিরে �
 else if(view=='reply'){top='<button data-x="go:owner">ফিরে যান</button><h1>'+esc(uname(ru))+'</h1>'+esc(ru);h=bubbles(me,ru,'s')}
 else if(view=='rider'){top+='ডেলিভারি প্যানেল';h=rider()}
 else if(view=='orders')h='<h2>আমার অর্ডার</h2>'+orders();
-else{top+='দোকানদার প্যানেল';h='<h2>আমার দোকান</h2><select id="me" aria-label="দোকান">'+D.shops.map(function(s,i){return '<option value="'+i+'"'+(i==me?' selected':'')+'>'+esc(s.n)+'</option>'}).join('')+'</select>'+inbox()+'<h2>ডেলিভারি চার্জ</h2><select id="fee" aria-label="ডেলিভারি চার্জ">'+[0,20,30,40,50,60,80,100].map(function(n){var c=D.shops[me].fee;return '<option value="'+n+'"'+((c==null?30:c)==n?' selected':'')+'>'+bn(n)+' টাকা</option>'}).join('')+'</select><h2>অর্ডার বাতিলের সময়সীমা</h2><select id="ct" aria-label="বাতিলের সময়সীমা">'+[0,2,5,10,15,30].map(function(n){var c=D.shops[me].ct;return '<option value="'+n+'"'+((c==null?5:c)==n?' selected':'')+'>'+(n?bn(n)+' মিনিট':'বাতিল করা যাবে না')+'</option>'}).join('')+'</select><h2>অর্ডার</h2>'+orders(1)+master()+'<h2>পণ্য ও স্টক</h2>'+D.shops[me].p.map(function(x,i){return '<div class="card">'+pic(x[0])+'<div>'+esc(x[0])+'<p>'+bn(x[1])+' টাকা</p></div>'+btn('stock:'+i,x[3]?'শেষ':'আছে')+'</div>'}).join('')+field('pn','নতুন পণ্যের নাম ও ওজন')+field('pp','দাম (টাকা)','text')+btn('newp','পণ্য যোগ করুন','go')+'<h2>নতুন দোকান রেজিস্ট্রেশন</h2>'+field('sn','দোকানের নাম')+field('sa','বাজার বা এলাকা')+areaPick()+btn('reg','দোকান খুলুন','go')}
+else{top+='দোকানদার প্যানেল';h='<h2>আমার দোকান</h2><select id="me" aria-label="দোকান">'+D.shops.map(function(s,i){if(s._o!=UID)return '';return '<option value="'+i+'"'+(i==me?' selected':'')+'>'+esc(s.n)+'</option>'}).join('')+'</select>'+inbox()+'<h2>ডেলিভারি চার্জ</h2><select id="fee" aria-label="ডেলিভারি চার্জ">'+[0,20,30,40,50,60,80,100].map(function(n){var c=D.shops[me].fee;return '<option value="'+n+'"'+((c==null?30:c)==n?' selected':'')+'>'+bn(n)+' টাকা</option>'}).join('')+'</select><h2>অর্ডার বাতিলের সময়সীমা</h2><select id="ct" aria-label="বাতিলের সময়সীমা">'+[0,2,5,10,15,30].map(function(n){var c=D.shops[me].ct;return '<option value="'+n+'"'+((c==null?5:c)==n?' selected':'')+'>'+(n?bn(n)+' মিনিট':'বাতিল করা যাবে না')+'</option>'}).join('')+'</select><h2>অর্ডার</h2>'+orders(1)+master()+'<h2>পণ্য ও স্টক</h2>'+D.shops[me].p.map(function(x,i){return '<div class="card">'+pic(x[0])+'<div>'+esc(x[0])+'<p>'+bn(x[1])+' টাকা</p></div>'+btn('stock:'+i,x[3]?'শেষ':'আছে')+'</div>'}).join('')+field('pn','নতুন পণ্যের নাম ও ওজন')+field('pp','দাম (টাকা)','text')+btn('newp','পণ্য যোগ করুন','go')+'<h2>নতুন দোকান রেজিস্ট্রেশন</h2>'+field('sn','দোকানের নাম')+field('sa','বাজার বা এলাকা')+areaPick()+btn('reg','দোকান খুলুন','go')}
 $('head').innerHTML=top;$('app').innerHTML=h;
 var c=Object.keys(cart).length;
 $('cb').innerHTML=view=='chat'?comp('mc','send'):view=='reply'?comp('mr'+ru,'reply:'+ru):view=='home'&&shop!==null?'<button id="cartbar" data-x="go:cart">'+(c?'ঝুড়ি দেখুন, '+bn(sum())+' টাকা':'ফর্দ লিখে অর্ডার দিন')+'</button>':'';
@@ -192,6 +192,65 @@ else if(k=='stock'){var x=D.shops[me].p[i];x[3]=!x[3];if(shop===me)delete cart[i
 else if(k=='newp'){if(!v('pn')||!(+num(v('pp'))>0))m='পণ্যের নাম ও সঠিক দাম লিখুন।';else{D.shops[me].p.push([v('pn'),+num(v('pp')),'🛍️']);F.pn=F.pp='';m='পণ্য যোগ হয়েছে।'}}
 else if(k=='reg'){if(!v('sn')||!v('sa')||!rdone())m='দোকানের নাম ও বাজার লিখুন, আর ওয়ার্ড পর্যন্ত এলাকা বেছে নিন।';else{me=D.shops.push({n:v('sn'),a:v('sa'),l:rp.join('/'),p:[]})-1;rp=[];F.sn=F.sa='';m='দোকান খোলা হয়েছে। এবার পণ্য যোগ করুন।'}}
 save();draw();$('msg').textContent=m;if(k=='go'||k=='div'||k=='back'||k=='buy'||k=='open'||k=='order'||k=='reg')scrollTo(0,0);if(view=='chat'||view=='reply'||k=='thread')scrollTo(0,1e6)});
+draw();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-firestore-compat.js"></script>
+<script>
+var UID=null,stop=null;
+firebase.initializeApp({apiKey:"AIzaSyCdlTBWop3Xnrg7zIWPI-mEfCqQcE3uM7s",authDomain:"amar-bazar-3b057.firebaseapp.com",projectId:"amar-bazar-3b057",appId:"1:1019174063217:web:18115dcddf78fcf2945fd0"});
+var auth=firebase.auth(),db=firebase.firestore();
+function say(t){$('msg').textContent=t;scrollTo(0,0)}
+function clean(x){return JSON.stringify(x,function(k,v){return k.charAt(0)=='_'?undefined:v})}
+var base=draw;
+draw=function(){
+  if(view=='owner'&&D.u!=null){
+    var own=D.shops.findIndex(function(s){return s._o==UID});
+    if(own<0){var v=view;view='orders';base();view=v;
+      $('head').innerHTML='<h1>আমার বাজার</h1>দোকানদার প্যানেল';
+      $('app').innerHTML='<h2>নতুন দোকান রেজিস্ট্রেশন</h2>'+field('sn','দোকানের নাম')+field('sa','বাজার বা এলাকা')+areaPick()+btn('reg','দোকান খুলুন','go');return}
+    if(!D.shops[me]||D.shops[me]._o!=UID)me=own;
+  }
+  base()};
+D={shops:[],orders:[]};view='home';shop=null;cart={};path=[];
+var ready=false;
+function sync(){
+  if(!UID||!ready)return;
+  D.shops.forEach(function(s){
+    var j=clean(s);
+    if(!s._id){var r=db.collection('shops').doc();s._id=r.id;s._o=UID;s._at=Date.now();s._j=j;r.set({owner:UID,at:s._at,data:j}).catch(fail)}
+    else if(s._o==UID&&s._j!==j){s._j=j;db.collection('shops').doc(s._id).update({data:j}).catch(fail)}
+  })}
+function fail(e){say('অনলাইনে সেভ হয়নি: '+e.code)}
+setInterval(sync,1500);
+auth.onAuthStateChanged(function(u){
+  if(stop){stop();stop=null}
+  ready=false;UID=u?u.uid:null;
+  if(!u){D={shops:[],orders:[]};draw();return}
+  var t=u.email.split('@')[0];
+  D.users=[{n:u.displayName||(F.rn||'').trim()||t,t:t}];D.u=0;F.pw='';draw();
+  stop=db.collection('shops').orderBy('at').onSnapshot(function(q){
+    var a=D.shops[shop]&&D.shops[shop]._id,b=D.shops[me]&&D.shops[me]._id;
+    D.shops=q.docs.map(function(d){var x=d.data(),s=JSON.parse(x.data);s._id=d.id;s._o=x.owner;s._at=x.at;s._j=x.data;return s});
+    ready=true;
+    var i=D.shops.findIndex(function(s){return s._id==a});shop=i<0?null:i;
+    me=Math.max(0,D.shops.findIndex(function(s){return s._id==b}));
+    if(!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){var y=scrollY;draw();scrollTo(0,y)}
+  },function(e){say('তথ্য আনা যায়নি: '+e.code)})});
+window.addEventListener('click',function(e){
+  var b=e.target.closest('[data-x]');if(!b)return;var k=b.dataset.x.split(':')[0];
+  if(k=='order'||k=='send'||k=='reply'){e.stopPropagation();say('অনলাইন অর্ডার ও মেসেজ পরের ধাপে চালু হবে।')}
+  else if(k=='logout'){auth.signOut()}
+  else if(k=='signup'||k=='login'){e.stopPropagation();
+    var t=num(F.rt||''),p=F.pw||'',n=(F.rn||'').trim(),mail=t+'@amarbazar.app';
+    if(!/^01[0-9]{9}$/.test(t))return say('১১ ডিজিটের মোবাইল নম্বর দিন।');
+    if(p.length<6)return say('পাসওয়ার্ড কমপক্ষে ৬ অক্ষর দিন।');
+    if(k=='signup'&&!n)return say('আপনার নাম লিখুন।');
+    say('অপেক্ষা করুন...');
+    (k=='signup'?auth.createUserWithEmailAndPassword(mail,p).then(function(c){return c.user.updateProfile({displayName:n})}):auth.signInWithEmailAndPassword(mail,p))
+    .catch(function(x){say(x.code=='auth/email-already-in-use'?'এই নম্বরে অ্যাকাউন্ট আছে। লগইন করুন।':x.code=='auth/network-request-failed'?'ইন্টারনেট সংযোগ দেখুন।':'হয়নি। নম্বর ও পাসওয়ার্ড দেখুন ('+x.code+')')})}
+},true);
 draw();
 </script>
 </body>
