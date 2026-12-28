@@ -134,9 +134,9 @@ function inbox(){var U=[],L={};(D.shops[me].ch||[]).forEach(function(x){if(U.ind
 function riderArea(){var old=rp;rp=(D.ra||{})[D.users[D.u].t]||[];var h=areaPick().replace(/data-l=/g,'data-r=').replace('দোকানের এলাকা','আমার ডেলিভারি এলাকা (কমপক্ষে থানা বেছে নিন)');rp=old;return h}
 document.addEventListener('change',function(e){var t=e.target,L=t.dataset.r;if(L===undefined)return;var u=D.users[D.u].t,R=D.ra||(D.ra={}),a=(R[u]||[]).slice(0,+L);if(t.value)a.push(t.value);R[u]=a;save();var y=scrollY;draw();scrollTo(0,y)});
 function rider(){var me_=D.users[D.u].t,A=(D.ra||{})[me_]||[],done=D.orders.filter(function(o){return o.dm==me_&&o.st==3}),mine='',free='';D.orders.forEach(function(o,i){var S=D.shops[o.s],base='<div class="card"><div><b>'+esc(S.n)+'</b><p>দোকান: '+esc(S.a)+'<br>'+esc(loc(S).split('/').join(' › '))+'<br>আপনার আয়: '+bn(o.fee||0)+' টাকা</p>';
-if(o.st==1&&!o.dm&&A.length>2&&(loc(S)+'/').indexOf(A.join('/')+'/')==0)free+=base+btn('take:'+i,'ডেলিভারি নিন','go')+'</div></div>';
+if(false&&A.length>2&&(loc(S)+'/').indexOf(A.join('/')+'/')==0)free+=base+btn('take:'+i,'ডেলিভারি নিন','go')+'</div></div>';
 if(o.dm==me_&&(o.st==1||o.st==2))mine+=base+'<p>'+esc(o.items)+'<br>ক্রেতা: '+esc(o.who)+', '+esc(o.tel)+'<br><b>ক্রেতার কাছে নেবেন: '+bn(o.sum+(o.fee||0))+' টাকা</b></p>'+btn('ride:'+i,o.st==1?'দোকান থেকে নিয়েছি':'পৌঁছে দিয়েছি','go')+'</div></div>'});
-return riderArea()+'<div class="card"><div><p>মোট আয়</p><h2>'+bn(done.reduce(function(t,o){return t+(o.fee||0)},0))+' টাকা</h2><p>ডেলিভারি সম্পন্ন: '+bn(done.length)+'টি</p></div></div><h2>আমার চলমান কাজ</h2>'+(mine||'<p>এখন কোনো কাজ নেই।</p>')+'<h2>নতুন অর্ডার</h2>'+(free||'<p>'+(A.length<3?'নতুন অর্ডার দেখতে ওপরে থানা বেছে নিন।':'এই এলাকায় এখন কোনো নতুন অর্ডার নেই।')+'</p>')}
+return riderArea()+'<div class="card"><div><p>মোট আয়</p><h2>'+bn(done.reduce(function(t,o){return t+(o.fee||0)},0))+' টাকা</h2><p>ডেলিভারি সম্পন্ন: '+bn(done.length)+'টি</p></div></div><h2>আমার চলমান কাজ</h2>'+(mine||'<p>এখন কোনো কাজ নেই।</p>')+'<h2>নতুন অর্ডার</h2>'+jobs(A)}
 document.addEventListener('change',function(e){if(e.target.id=='fee'){D.shops[me].fee=+e.target.value;save()}});
 var dc=null;
 var reg=false;
@@ -203,7 +203,7 @@ firebase.initializeApp({apiKey:"AIzaSyCdlTBWop3Xnrg7zIWPI-mEfCqQcE3uM7s",authDom
 var auth=firebase.auth(),db=firebase.firestore();
 function say(t){$('msg').textContent=t;scrollTo(0,0)}
 function clean(x){return JSON.stringify(x,function(k,v){return k.charAt(0)=='_'||k=='ch'||k=='s'?undefined:v})}
-var O={},M={},subs=[];
+var O={},M={},subs=[],J={},JO=null,RIDER=false,seen={};
 function sidx(id){return D.shops.findIndex(function(s){return s._id==id})}
 function build(){
   D.orders=Object.keys(O).map(function(id){var x=O[id],o=JSON.parse(x.j);o._id=id;o._j=x.j;o._sid=x.sid;o.s=sidx(x.sid);return o}).filter(function(o){return o.s>=0}).sort(function(a,b){return b.at-a.at});
@@ -220,7 +220,7 @@ function watch(col,store){['buyer','owner'].forEach(function(k){
     q.docs.forEach(function(d){store[d.id]=d.data()});build();if(ready)refresh()},function(e){say('তথ্য আনা যায়নি: '+e.code)}))})}
 var base=draw;
 draw=function(){
-  if(view=='rider'&&D.u!=null){var w=view;view='orders';base();view=w;$('head').innerHTML='<h1>আমার বাজার</h1>ডেলিভারি প্যানেল';$('app').innerHTML='<p>অনলাইন ডেলিভারি পরের ধাপে চালু হবে।</p>';return}
+  if(view=='rider'&&D.u!=null&&!RIDER){var w=view;view='orders';base();view=w;$('head').innerHTML='<h1>আমার বাজার</h1>ডেলিভারি প্যানেল';$('app').innerHTML='<h2>অনুমোদন বাকি</h2><p>ডেলিভারি করতে অ্যাডমিনের অনুমোদন লাগবে। নিচের আইডিটা অ্যাডমিনকে দিন।</p><div class="card" style="overflow-wrap:anywhere;user-select:all">'+esc(UID)+'</div>';return}
   if(view=='owner'&&D.u!=null){
     var own=D.shops.findIndex(function(s){return s._o==UID});
     if(own<0){var v=view;view='orders';base();view=v;
@@ -240,6 +240,7 @@ function sync(){
   })}
 function syncMore(){
   if(!UID||!ready)return;
+  syncJobs();
   D.orders.forEach(function(o){
     var S=D.shops[o.s],j=clean(o);
     if(!o._id){var r=db.collection('orders').doc();o._id=r.id;o._j=j;o._sid=S._id;var d={buyer:UID,owner:S._o,sid:S._id,j:j};O[r.id]=d;r.set(d).catch(fail)}
@@ -251,11 +252,39 @@ function syncMore(){
     var r=db.collection('msgs').doc(),d={buyer:buyer,owner:S._o,sid:S._id,f:c.f,u:c.u,t:c.t,at:c.at,n:c.f=='c'?D.users[0].n:''};
     c._id=r.id;c._b=buyer;M[r.id]=d;r.set(d).catch(fail)})})}
 window.addEventListener('click',function(){setTimeout(syncMore,0)},true);
+function jobs(A){
+  if(A.length<3)return '<p>নতুন অর্ডার দেখতে ওপরে থানা বেছে নিন।</p>';
+  return Object.keys(J).filter(function(id){var j=J[id];return !j.dm&&j.open&&(j.area+'/').indexOf(A.join('/')+'/')==0}).map(function(id){var j=J[id];return '<div class="card"><div><b>'+esc(j.name)+'</b><p>'+esc(j.at)+'<br>আপনার আয়: '+bn(j.fee)+' টাকা</p>'+btn('claim:'+id,'ডেলিভারি নিন','go')+'</div></div>'}).join('')||'<p>এই এলাকায় এখন কোনো নতুন অর্ডার নেই।</p>'}
+function follow(id){if(seen[id])return;seen[id]=1;subs.push(db.collection('orders').doc(id).onSnapshot(function(d){if(d.exists){O[id]=d.data();build();refresh()}},fail))}
+function watchJobs(){
+  var col=db.collection('jobs');
+  subs.push(col.where('owner','==',UID).onSnapshot(function(q){JO={};q.docs.forEach(function(d){JO[d.id]=d.data()})},fail));
+  subs.push(col.where('dm','==',UID).onSnapshot(function(q){q.docs.forEach(function(d){follow(d.id)})},fail));
+  var on=false;
+  subs.push(db.collection('riders').doc(UID).onSnapshot(function(d){
+    RIDER=d.exists;
+    if(RIDER&&!on){on=true;subs.push(col.where('dm','==','').onSnapshot(function(q){J={};q.docs.forEach(function(x){J[x.id]=x.data()});refresh()},fail))}
+    refresh()},fail))}
+function syncJobs(){
+  if(!JO)return;
+  D.orders.forEach(function(o){
+    if(!o._id||!O[o._id]||O[o._id].owner!=UID)return;
+    var open=o.st==1&&!o.dm,j=JO[o._id],S=D.shops[o.s],r=db.collection('jobs').doc(o._id);
+    if(!j&&open){var d={owner:UID,buyer:O[o._id].buyer,sid:S._id,dm:'',open:true,fee:o.fee||0,area:loc(S),name:S.n,at:S.a};JO[o._id]=d;r.set(d).catch(fail)}
+    else if(j&&!j.dm&&j.open!=open){j.open=open;r.update({open:open}).catch(fail)}
+  })}
+window.addEventListener('click',function(e){
+  var b=e.target.closest('[data-x]');if(!b||b.dataset.x.indexOf('claim:')!=0)return;
+  e.stopPropagation();var id=b.dataset.x.slice(6),r=db.collection('orders').doc(id);
+  db.collection('jobs').doc(id).update({dm:UID}).then(function(){return r.get()}).then(function(d){
+    var o=JSON.parse(d.data().j);o.dm=D.users[0].t;return r.update({j:JSON.stringify(o)})}).then(function(){follow(id);say('কাজটা আপনি পেয়েছেন।')})
+  .catch(function(x){say('নেওয়া যায়নি, হয়তো অন্য কেউ নিয়েছে ('+x.code+')')})},true);
 function fail(e){say('অনলাইনে সেভ হয়নি: '+e.code)}
 setInterval(sync,1500);
+setInterval(syncMore,2000);
 auth.onAuthStateChanged(function(u){
   if(stop){stop();stop=null}
-  subs.forEach(function(x){x()});subs=[];O={};M={};
+  subs.forEach(function(x){x()});subs=[];O={};M={};J={};JO=null;RIDER=false;seen={};
   ready=false;UID=u?u.uid:null;
   if(!u){D={shops:[],orders:[]};draw();return}
   var t=u.email.split('@')[0];
@@ -268,7 +297,7 @@ auth.onAuthStateChanged(function(u){
     me=Math.max(0,D.shops.findIndex(function(s){return s._id==b}));
     if(!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){var y=scrollY;draw();scrollTo(0,y)}
   },function(e){say('তথ্য আনা যায়নি: '+e.code)});
-  watch('orders',O);watch('msgs',M)});
+  watch('orders',O);watch('msgs',M);watchJobs()});
 window.addEventListener('click',function(e){
   var b=e.target.closest('[data-x]');if(!b)return;var k=b.dataset.x.split(':')[0];
   if(k=='logout'){auth.signOut()}
